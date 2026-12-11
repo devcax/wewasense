@@ -55,7 +55,7 @@ function PlanRow({ plan, isSelected, onSelect, index }) {
           {plan.tank_name}
         </Link>
       </td>
-      <td className="px-4 py-3"><RiskBadge level={plan.risk_level} /></td>
+      <td className="px-4 py-3"><RiskBadge level={plan.supply_risk_level} /><div className="mt-1 text-[11px] text-slate-500">Level vs normal: {plan.level_vs_normal || "Unavailable"}</div></td>
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100">
@@ -183,6 +183,20 @@ export default function SeasonPlans() {
           </>
         }
       />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900">
+        <p className="min-w-0">
+          <span className="font-medium">To receive test WhatsApp alerts,</span> first send a message to{" "}
+          <span className="whitespace-nowrap font-medium">+94 75 694 1491</span>.
+        </p>
+        <a
+          href="https://wa.me/94756941491?text=Hi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary whitespace-nowrap"
+        >
+          Send to WhatsApp
+        </a>
+      </div>
       {plansData.error && !plansData.data ? (
         <div role="alert" className="card p-5 text-sm text-red-700">Could not load plans: {plansData.error}</div>
       ) : plansData.loading && !plansData.data ? (

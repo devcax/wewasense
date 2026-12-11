@@ -33,10 +33,10 @@ function ViewToggle({ view, season, onChange }) {
 
 function RiskFilter({ riskFilter, onChange }) {
   return (
-    <select value={riskFilter} onChange={(event) => onChange(event.target.value)} className="input w-auto py-2" aria-label="Risk filter">
+    <select value={riskFilter} onChange={(event) => onChange(event.target.value)} className="input w-auto py-2" aria-label="Level vs normal filter">
       {RISK_FILTERS.map((level) => (
         <option key={level} value={level}>
-          {level === "ALL" ? "All risk levels" : `${level} risk`}
+          {level === "ALL" ? "All levels vs normal" : `${level} vs normal`}
         </option>
       ))}
     </select>

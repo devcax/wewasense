@@ -1,5 +1,7 @@
 from config import (
     BETHMA_THRESHOLD,
+    SUPPLY_RISK_HIGH_THRESHOLD,
+    SUPPLY_RISK_MEDIUM_THRESHOLD,
     PADDY_NEAR_TANK_THRESHOLD,
     SQUARE_METRES_PER_HECTARE,
     TANK_DEPTH_M,
@@ -38,6 +40,14 @@ def needs_bethma(percent_to_cultivate):
     return percent_to_cultivate < BETHMA_THRESHOLD
 
 
+def supply_risk_for(percent_to_cultivate):
+    if percent_to_cultivate < SUPPLY_RISK_HIGH_THRESHOLD:
+        return "HIGH"
+    if percent_to_cultivate < SUPPLY_RISK_MEDIUM_THRESHOLD:
+        return "MEDIUM"
+    return "LOW"
+
+
 def build_plan(capacity_m3, forecast_fill_percent, paddy_area_ha):
     usable_water = usable_water_m3(capacity_m3, forecast_fill_percent)
     safe_area = safe_paddy_area_ha(usable_water, paddy_area_ha)
@@ -46,6 +56,7 @@ def build_plan(capacity_m3, forecast_fill_percent, paddy_area_ha):
         "capacity_m3": round(capacity_m3),
         "usable_water_m3": round(usable_water),
         "percent_to_cultivate": round(percent_to_cultivate),
+        "supply_risk_level": supply_risk_for(round(percent_to_cultivate)),
         "safe_area_ha": round(safe_area, 1),
         "crop_advice": crop_advice_for(percent_to_cultivate),
         "bethma": needs_bethma(percent_to_cultivate),

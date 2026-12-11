@@ -92,7 +92,7 @@ function ForecastCard({ tank }) {
         <button className="btn-primary" disabled={loading}>{loading ? "Calculating…" : "Calculate forecast"}</button>
       </form>
       {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
-      {result && <div className="mt-4 space-y-2" aria-live="polite"><RiskBadge level={result.risk_level} /><div className="grid grid-cols-2 gap-3"><Stat label="Forecast" value={formatPercent(result.forecast_mid_growth_fill_percent, 1)} hint="Mid-season" /><Stat label="Normal" value={formatPercent(result.normal_mid_growth_fill_percent, 1)} hint="Mid-season" /></div><p className="text-xs text-slate-500">Model {result.model_version} · {result.percent_of_normal == null ? "Normal unavailable" : `${result.percent_of_normal}% of normal`}</p></div>}
+      {result && <div className="mt-4 space-y-2" aria-live="polite"><span className="text-xs text-slate-500">Level vs normal</span> <RiskBadge level={result.risk_level} /><div className="grid grid-cols-2 gap-3"><Stat label="Forecast" value={formatPercent(result.forecast_mid_growth_fill_percent, 1)} hint="Mid-season" /><Stat label="Normal" value={formatPercent(result.normal_mid_growth_fill_percent, 1)} hint="Mid-season" /></div><p className="text-xs text-slate-500">Model {result.model_version} · {result.percent_of_normal == null ? "Normal unavailable" : `${result.percent_of_normal}% of normal`}</p></div>}
     </Section>
   );
 }

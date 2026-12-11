@@ -38,11 +38,7 @@ def plan_inputs(db, organization, season_key):
 
 
 def message_tank_name(tank):
-    if tank.local_name:
-        return tank.local_name
-    if tank.nearest_village and tank.nearest_village != "Unknown":
-        return f"near {tank.nearest_village}"
-    return None
+    return tank.local_name or tank.tank_id
 
 
 def message_for_language(language, season_label, organization, plan_row):
@@ -52,7 +48,10 @@ def message_for_language(language, season_label, organization, plan_row):
         organization_name=organization.name,
         tank_name=message_tank_name(organization.tank),
         forecast_fill=plan_row.forecast_fill,
-        risk=plan_row.risk_level,
+        normal_fill=plan_row.normal_fill,
+        risk=plan_row.supply_risk_level,
+        level_vs_normal=plan_row.level_vs_normal,
+        percent_to_cultivate=plan_row.percent_to_cultivate,
         safe_area=plan_row.safe_area_ha,
         paddy_area=organization.paddy_area_ha,
         crop_advice=plan_row.crop_advice,
@@ -70,7 +69,10 @@ def existing_plan(db, organization_id, season_label):
 
 def fill_plan_row(plan_row, forecast, plan, language):
     plan_row.forecast_fill = forecast["forecast_mid_season_fill_percent"] or 0
-    plan_row.risk_level = forecast["risk_level"]
+    plan_row.normal_fill = forecast["normal_mid_season_fill_percent"]
+    plan_row.level_vs_normal = forecast["risk_level"]
+    plan_row.supply_risk_level = plan["supply_risk_level"]
+    plan_row.risk_level = plan_row.supply_risk_level
     plan_row.percent_to_cultivate = plan["percent_to_cultivate"]
     plan_row.safe_area_ha = plan["safe_area_ha"]
     plan_row.crop_advice = plan["crop_advice"]
@@ -145,11 +147,14 @@ def plan_payload(db, plan_row):
         "organization_id": organization.id,
         "organization_name": organization.name,
         "tank_id": organization.tank_id,
-        "tank_name": tank_display_name(organization.tank),
+        "tank_name": message_tank_name(organization.tank),
         "paddy_area_ha": organization.paddy_area_ha,
         "season": plan_row.season,
         "forecast_fill": plan_row.forecast_fill,
-        "risk_level": plan_row.risk_level,
+        "risk_level": plan_row.supply_risk_level,
+        "supply_risk_level": plan_row.supply_risk_level,
+        "level_vs_normal": plan_row.level_vs_normal,
+        "normal_fill": plan_row.normal_fill,
         "percent_to_cultivate": plan_row.percent_to_cultivate,
         "safe_area_ha": plan_row.safe_area_ha,
         "crop_advice": plan_row.crop_advice,

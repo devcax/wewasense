@@ -20,9 +20,9 @@ export default function Sidebar() {
   return (
     <aside className="flex w-[72px] shrink-0 flex-col bg-gradient-to-b from-paddy-800 via-paddy-800 to-wewa-900 px-3 py-5 xl:w-60">
       <div className="mb-8 flex items-center gap-3 px-1">
-        <span className="text-lg font-bold text-white xl:hidden" aria-label="WewaSense">W</span>
+        <span className="text-lg font-bold text-white xl:hidden" aria-label="වැවSense">වැ</span>
         <div className="hidden xl:block">
-          <div className="text-lg font-bold leading-tight text-white">WewaSense</div>
+          <div className="text-lg font-bold leading-tight text-white">වැවSense</div>
           <div className="text-[11px] text-paddy-200/80">Anuradhapura tanks</div>
         </div>
       </div>

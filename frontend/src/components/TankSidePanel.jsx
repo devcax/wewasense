@@ -31,7 +31,7 @@ function PanelContent({ tank, view, seasonLabel, onClose }) {
       </div>
       <div className="flex-1 space-y-4 overflow-y-auto p-5">
         <div className="flex items-center justify-between">
-          <div><div className="mb-1 text-xs text-slate-500">{view === "current" ? "Current risk" : "Forecast risk"}</div><RiskBadge level={view === "current" ? tank.current_risk_level : tank.risk_level} emptyLabel={view === "current" ? "Unavailable" : unavailableForecastLabel(tank)} size="lg" /></div>
+          <div><div className="mb-1 text-xs text-slate-500">Level vs normal</div><RiskBadge level={view === "current" ? tank.current_risk_level : tank.risk_level} emptyLabel={view === "current" ? "Unavailable" : unavailableForecastLabel(tank)} size="lg" /></div>
           <ConfidenceBadge confidence={tank.confidence} />
         </div>
         <FillGauge

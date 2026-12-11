@@ -76,7 +76,7 @@ function PreviewBody({ plan, onSaveText, onApprove, onApproveAndSend, onResendMe
       <PhoneMockup channel={preview.channel} contactName={preview.contact_name} text={phoneText} />
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <RiskBadge level={plan.risk_level} />
+          <span className="text-xs text-slate-500">Supply risk</span><RiskBadge level={plan.supply_risk_level} /><span className="text-xs text-slate-500">Level vs normal: {plan.level_vs_normal || "Unavailable"}</span>
           <StatusBadge status={planDisplayStatus(plan)} />
           <span className="text-xs text-slate-500">Cultivate {formatPercent(plan.percent_to_cultivate)} · safe area {plan.safe_area_ha} ha · bethma {plan.bethma ? "yes" : "no"}</span>
         </div>
